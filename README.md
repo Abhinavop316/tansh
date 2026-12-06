@@ -138,7 +138,7 @@ tansh/
 ## 🏢 Business Information
 - **Company:** Tansh Immigration
 - **Address:** C-46 BPS Tower, RDC, Raj Nagar, Ghaziabad, Uttar Pradesh 201002
-- **Phone:** +91 92110 71319
+- **Phone:** +91 92663 22923
 - **Email:** tanshimmigration@gmail.com
-- **WhatsApp:** [https://wa.me/9192110713](https://wa.me/9192110713)
+- **WhatsApp:** [https://wa.me/919266322923](https://wa.me/919266322923)
 l

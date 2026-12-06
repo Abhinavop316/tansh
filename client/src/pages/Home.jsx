@@ -294,6 +294,30 @@ export default function Home({ onOpenConsultation, onOpenLightbox }) {
             </p>
           </div>
 
+          {/* Video Testimonial Spotlight */}
+          <div className="vtest-box" style={{ maxWidth: '820px', margin: '0 auto 36px' }}>
+            <div className="vtest-inner">
+              <div className="vtest-media">
+                <video controls playsinline preload="metadata">
+                  <source src="/videos/client-testimonial.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <div className="vtest-body">
+                <span className="vtest-badge">▶ Video Testimonial</span>
+                <h3>Client Success &amp; Experience</h3>
+                <p>“Everything was handled with complete clarity, right from documentation to approval. Watch genuine feedback on the visa process with Tansh Immigration.”</p>
+                <div className="vtest-author">
+                  <div className="vtest-av">TI</div>
+                  <div className="vtest-info">
+                    <strong>Verified Client Testimonial</strong>
+                    <small>Work &amp; Travel Visa • Raj Nagar, Ghaziabad</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="grid-3">
             {reviews.slice(0, 3).map((rev) => (
               <div key={rev.id} className="review-card">
