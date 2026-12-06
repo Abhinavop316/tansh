@@ -20,16 +20,23 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// Inquiries database path
-const INQUIRIES_FILE = path.join(__dirname, 'data', 'inquiries.json');
+// Inquiries database path (use writable /tmp on Vercel serverless)
+const BUNDLED_INQUIRIES_FILE = path.join(__dirname, 'data', 'inquiries.json');
+const INQUIRIES_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'inquiries.json')
+  : BUNDLED_INQUIRIES_FILE;
 
 // Helper to read inquiries
 const readInquiries = () => {
   try {
     if (!fs.existsSync(INQUIRIES_FILE)) {
-      fs.mkdirSync(path.dirname(INQUIRIES_FILE), { recursive: true });
-      fs.writeFileSync(INQUIRIES_FILE, JSON.stringify([], null, 2));
-      return [];
+      if (process.env.VERCEL && fs.existsSync(BUNDLED_INQUIRIES_FILE)) {
+        fs.copyFileSync(BUNDLED_INQUIRIES_FILE, INQUIRIES_FILE);
+      } else {
+        fs.mkdirSync(path.dirname(INQUIRIES_FILE), { recursive: true });
+        fs.writeFileSync(INQUIRIES_FILE, JSON.stringify([], null, 2));
+        return [];
+      }
     }
     const data = fs.readFileSync(INQUIRIES_FILE, 'utf8');
     return JSON.parse(data || '[]');
@@ -275,7 +282,7 @@ app.get('/api/inquiries', (req, res) => {
 });
 
 // Submit a new consultation inquiry
-app.post('/api/inquiries', (req, res) => {
+app.post('/api/inquiries', async (req, res) => {
   const { name, phone, email, visaType, destination, country, education, experience, timeSlot, message } = req.body;
 
   if (!name || !name.trim()) {
@@ -310,10 +317,12 @@ app.post('/api/inquiries', (req, res) => {
     return res.status(500).json({ error: 'Failed to record consultation request' });
   }
 
-  // Trigger Resend email notification asynchronously
-  sendInquiryNotification(newInquiry).catch(err => {
-    console.error('[Resend] Asynchronous email delivery error:', err);
-  });
+  // Trigger Resend email notification (awaited so serverless runtimes don't freeze early)
+  try {
+    await sendInquiryNotification(newInquiry);
+  } catch (err) {
+    console.error('[Resend] Email delivery error:', err);
+  }
 
   res.status(201).json({
     success: true,
@@ -361,9 +370,9 @@ app.delete('/api/inquiries/:id', (req, res) => {
   res.json({ success: true, message: 'Inquiry deleted successfully' });
 });
 
-// Serve static client build if present
+// Serve static client build if present (local / standalone server only)
 const clientDist = path.join(__dirname, '..', 'client', 'dist');
-if (fs.existsSync(clientDist)) {
+if (!process.env.VERCEL && fs.existsSync(clientDist)) {
   app.use(express.static(clientDist));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api')) return next();
@@ -371,9 +380,13 @@ if (fs.existsSync(clientDist)) {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`===============================================`);
-  console.log(`🚀 Tansh Immigration Server running on port ${PORT}`);
-  console.log(`📡 API Endpoints available at http://localhost:${PORT}/api/`);
-  console.log(`===============================================`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`===============================================`);
+    console.log(`🚀 Tansh Immigration Server running on port ${PORT}`);
+    console.log(`📡 API Endpoints available at http://localhost:${PORT}/api/`);
+    console.log(`===============================================`);
+  });
+}
+
+export default app;
