@@ -1,4 +1,6 @@
 // Exact page generation engine from Tansh Immigration – Multi-page Website.html
+import certDivyansh from './assets/cert-divyansh.jpg';
+import certPrashant from './assets/cert-prashant.jpg';
 
 export const IMGS = {
   a1: '/images/a1.jpg',
@@ -9,7 +11,22 @@ export const IMGS = {
   a6: '/images/a6.jpg',
   a7: '/images/a7.jpg',
   a8: '/images/a8.jpg',
-  a9: '/images/a9.jpg'
+  a9: '/images/a9.jpg',
+  c1: certDivyansh,
+  c2: certPrashant,
+  p1: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.26.08.jpeg'),
+  p2: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.26.09.jpeg'),
+  p3: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.26.10.jpeg'),
+  p4: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.26.10 (1).jpeg'),
+  p5: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.26.10 (2).jpeg'),
+  p6: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.26.10 (3).jpeg'),
+  p7: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.26.11.jpeg'),
+  p8: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.54.16.jpeg'),
+  p9: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.54.17.jpeg'),
+  p10: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.54.17 (1).jpeg'),
+  p11: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.54.17 (2).jpeg'),
+  p12: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.54.18.jpeg'),
+  p13: encodeURI('/images/WhatsApp Image 2026-12-14 at 13.54.18 (1).jpeg')
 };
 
 const B=(h,t,c='')=>{const p=h?(h.startsWith('/')?h:`/${h}`):'/';return `<a class="btn ${c}" href="${p}">${t}</a>`;};
@@ -89,7 +106,7 @@ const FAQ=[['Which visa categories does Tansh Immigration handle?','We assist wi
 const DISC='<p><small>Job availability depends on employer demand, candidate eligibility and applicable immigration rules. We do not guarantee employment offers or visa approvals. Final decisions rest with the relevant employer, embassy, consulate or immigration authority.</small></p>';
 const T=(q,n,r)=>`<figure class="c" style="margin:0"><p>“${q}”</p><p><b>${n}</b><br><small>${r}</small></p></figure>`;
 const RV=[['Clear communication, no hidden charges, and genuine guidance throughout. My work visa was approved faster than expected. If you want peace of mind during the immigration process, go with Tansh Immigration.','Aman Gahlawat','Work visa client'],['Tansh Immigration provided excellent guidance from start to finish. The staff was friendly, patient and genuinely helpful whenever I needed assistance. Their expertise gave me confidence and the overall experience was hassle-free.','Tushar Bhardwaj','Tourist visa client'],['The team is friendly, helpful and professional. They made the whole process comfortable and stress-free, and their clear guidance gave me confidence. They also helped me and my friends secure jobs quickly.','Aryan Singh','Study visa client']];
-const ST=`<div class="g"><div><div class="stat">450</div>Visa applications handled</div><div><div class="stat">687</div>Clients assisted</div><div><div class="stat">8+</div>Destination markets</div><div><div class="stat">3</div>Visa categories</div></div>`;
+const ST=`<div class="g"><div><div class="stat">450+</div>Visa applications handled</div><div><div class="stat">687+</div>Clients assisted</div><div><div class="stat">8+</div>Destination markets</div><div><div class="stat">3</div>Visa categories</div></div>`;
 const STEPS=[['Consultation','Initial consultation and candidate profile assessment'],['Destination Planning','Opportunity discussion based on profile and market availability'],['Employer Coordination','Job opportunity and employer-side coordination where applicable'],['Documentation','Document checklist, collection and application-file preparation'],['Application','Visa application guidance and process coordination'],['Follow-up','Updates and client communication through all stages']];
 const DEST='<p><b>Destinations covered:</b> Europe and Schengen, Asia, North America, Gulf Countries, Australia, Canada, United Kingdom, New Zealand</p>';
 const PK=[['Gulf Countries','₹1,00,000',['Profile assessment and eligibility review','Employment opportunity coordination','Complete document checklist','Application file preparation','Visa process guidance','Regular status updates']],['European Countries','₹3,50,000 – ₹5,50,000',['Everything in the Gulf package','Schengen and European market coverage','Employer-side coordination','Financial documentation guidance','Appointment and submission support','Dedicated consultant assigned']],['Australia, Canada, USA, UK and New Zealand','₹12,00,000 onwards',['Detailed profile and eligibility assessment','Category-specific documentation support','Employer or institution coordination','End-to-end application handling','Priority follow-up at every stage','All destinations in this group']]];
@@ -124,7 +141,7 @@ pricing:()=>page('Packages and Pricing | Tansh Immigration','Clear consultancy p
 packages:()=>page('Visa Packages by Destination | Tansh Immigration','Gulf, European and English-speaking destination packages.',PKH()+`<div class="row">${B('contact','Enquire now','s')}</div>`,'Packages'),
 destinations:()=>page('Destination Markets and Job Opportunities | Tansh Immigration','Job availability across every market depends on employer demand, candidate eligibility and applicable immigration rules. We will tell you honestly which destinations suit your profile.',`${cards(slugs,s=>`<a class="c" href="/country/${s}"><h3>${C[s].n}</h3><p>${C[s].d}</p></a>`)}<div class="row">${B('contact','Find the right destination','s')}</div>`,'Destinations'),
 'why-us':()=>page('Why Choose Tansh Immigration | Tansh Immigration','Responsible counselling, genuine documentation and clear communication.',`${cards([['Work visa specialists','Work-visa opportunities are our core specialisation.'],['Individual assessment','Every applicant is assessed individually, not pushed into a standard package.'],['Genuine documentation','We comply with applicable immigration requirements.'],['Upfront charges','You understand what you pay for and what each stage involves.']],x=>`<div class="c"><h3>${x[0]}</h3><p>${x[1]}</p></div>`)}${ST}<div class="row">${B('reviews','Read reviews','o')}${B('contact','Talk to us','s')}</div>`,'Why us'),
-results:()=>page('Visa Success Rate and Certificates | Tansh Immigration','Our numbers, registrations and accreditations.',`${ST}<div class="row">${B('partners','Our partners','o')}${B('reviews','Client reviews','o')}</div>`,'Results'),
+results:()=>page('Visa Success Rate and Certificates | Tansh Immigration','Our numbers, registrations and accreditations.',`${ST}<h2>Certificates &amp; Recognition</h2><div class="certs">${CERT_ITEMS.map(CERT_FIG).join('')}</div><div class="row">${B('partners','Our partners','o')}${B('reviews','Client reviews','o')}</div>`,'Results'),
 reviews:()=>page('Client Reviews | Tansh Immigration','Hear from our happy clients.',`<div class="g">${RV.map(r=>T(...r)).join('')}</div><div class="row">${B('contact','Start your application','s')}${B('results','See our results','o')}</div>`,'Reviews'),
 faq:()=>page('Frequently Asked Questions | Tansh Immigration','Common questions about our process, documentation, timelines and charges.',`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(f=>({'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}))})}<\/script>${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}${CT}`,'FAQ')});
 country = function(s){const c=C[s];if(!c)return P[''](); return page(`${c.n} Work, Study and Tourist Visa | Tansh Immigration`,c.d,`<h2>Overview</h2><p>${c.d} Roles commonly requested include ${c.sec}. Language needs: ${c.lang}.</p><div class="two"><div><h2>Work in ${c.n}</h2><p>The usual route is ${c.wr}.</p>${B('blog/'+s+'-work','Read the work visa guide')}</div><div><h2>Study in ${c.n}</h2><p>Options include ${c.st}.</p>${B('blog/'+s+'-study','Read the study guide')}</div></div><h2>Process with Tansh</h2>${L(STEPS.map(x=>x[1]))}${DISC}<div class="row">${B('destinations','All destinations','o')}${B('tourist-visa','Tourist visa','o')}${B('contact','Apply for '+c.n,'s')}</div>`,`<a href="/destinations">Destinations</a> / ${c.n}`)}
@@ -152,7 +169,10 @@ contact:['Contact Visa Consultants in Ghaziabad | Free Consultation | Tansh Immi
 Object.keys(SEO).forEach(k=>{const o=P[k];if(!o)return;const s=SEO[k];P[k]=()=>{const r=o();return {t:s[0],d:s[1],h:r.h.replace(/<h1>[\s\S]*?<\/h1><p style="font-size:1\.1rem">[\s\S]*?<\/p>/,()=>`<h1>${s[2]}</h1><p style="font-size:1.1rem">${s[3]}</p>`)+s[4]}}});
 const _country=country;country=function(s){const r=_country(s),c=C[s];if(!c)return r;const n=c.n;return {t:`${n} Work, Study & Tourist Visa from India | Tansh Immigration`,d:`${n} visa consultants in Ghaziabad. Work visa, study visa and tourist visa guidance for ${n} with profile assessment and documentation support.`,h:r.h.replace(/<h1>[\s\S]*?<\/h1>/,()=>`<h1>${n} visa consultants in Ghaziabad: work, study and tourist visa from India</h1>`)+`<h2>${n} visa consultants for Indian applicants</h2><p>Planning to work or study in ${n}? Tansh Immigration in Raj Nagar, Ghaziabad assesses your profile, advises on realistic options for ${n}, and prepares your documents for work visa, study visa or tourist visa applications.</p><h2>Frequently asked questions about ${n}</h2><details><summary>How can I get a work visa for ${n} from India?</summary><p>Work visas usually depend on a job offer, your qualifications and experience, and the destination's rules. We assess your profile, coordinate with employers where suitable vacancies are available and prepare your documents. We cannot guarantee a job offer or visa approval.</p></details><details><summary>What do I need for a student visa for ${n}?</summary><p>Typically an admission offer, academic records, proof of funds, language test results where required and a valid passport. We share a checklist after your profile assessment.</p></details><details><summary>Are there visa consultants near me in Ghaziabad for ${n}?</summary><p>Yes. We are at C-46 BPS Tower, RDC, Raj Nagar, Ghaziabad, and offer consultations in person, by phone or on WhatsApp.</p></details>${REL(['work-visa','Work visa'],['study-visa','Study visa'],['packages','Packages'])}`}};
 const _post=post;post=function(id){const r=_post(id),t=id.split('-').pop(),s=id.slice(0,-t.length-1),c=C[s];if(!c)return r;const w=t=='work',n=c.n;return {t:w?`${n} Work Visa from India: Requirements and Process | Tansh Immigration`:`Study in ${n} from India: Student Visa Guide | Tansh Immigration`,d:w?`Guide to the ${n} work visa for Indian applicants: eligibility, documents, steps and common mistakes, from visa consultants in Ghaziabad.`:`Guide to studying in ${n} for Indian students: student visa documents, steps and common mistakes, from study abroad consultants in Ghaziabad.`,h:r.h+`<h2>FAQs: ${w?'work visa':'student visa'} for ${n}</h2><details><summary>${w?'Do I need a job offer for a '+n+' work visa?':'Do I need an admission offer for a '+n+' student visa?'}</summary><p>${w?'Most work visas require an employer offer or sponsorship, with exceptions depending on the route.':'Most student visas require an offer from an approved institution before you apply.'} Requirements change, so we confirm the current rules at your consultation.</p></details><details><summary>How long does the ${n} ${w?'work':'student'} visa take?</summary><p>Timelines depend on the visa category, season and the authority's processing times. We share a realistic estimate for your case.</p></details><details><summary>Can Tansh Immigration guarantee approval?</summary><p>No consultancy can guarantee visa approval. We provide guidance, correct documentation and process support.</p></details><h2>Get help from visa consultants in Ghaziabad</h2><p>${w?'Looking for work visa consultants for '+n+'?':'Looking for study abroad consultants for '+n+'?'} Book a free profile assessment at our Raj Nagar office or by phone.</p>${REL(['country/'+s,n+' country page'],[w?'work-visa':'study-visa',w?'Work visa service':'Study visa service'],['contact','Free consultation'])}`}};
-const DIM={a1:[800,1066],a2:[800,1422],a3:[661,1577],a4:[800,1066],a5:[541,1577],a6:[800,999],a7:[720,960],a8:[720,960],a9:[720,960]};
+const DIM={a1:[800,1066],a2:[800,1422],a3:[661,1577],a4:[800,1066],a5:[541,1577],a6:[800,999],a7:[720,960],a8:[720,960],a9:[720,960],c1:[1024,768],c2:[859,1024]};
+const CERT_ITEMS=[
+['c1','Certificate of Achievement — Divyansh Thakur','Certificate of Achievement presented to Divyansh Thakur in May 2026 for leadership, vision, integrity, and success'],
+['c2','Certificate of Excellence — Prashant Silailan (Australian Business Excellence Program)','Certificate of Excellence from the Australian Business Excellence Program presented to Prashant Silailan, Sales Executive at Tansh Immigration, on 4 August 2026']];
 const GAL=[
 ['a4','Mauritius: flight done','Three Tansh Immigration clients holding passports at Delhi airport before their flight to Mauritius'],
 ['a1','Ready to fly from Delhi Terminal 3','Tansh Immigration client with passport and e-ticket at Delhi airport Terminal 3'],
@@ -162,17 +182,31 @@ const GAL=[
 ['a5','Malaysia: flight done','Tansh Immigration client at Delhi airport departure gate for Kuala Lumpur, Malaysia'],
 ['a7','Airport send-off, Delhi','Tansh Immigration team member shaking hands with a client at Delhi airport'],
 ['a8','Airport send-off, Delhi','Client and Tansh Immigration team member shaking hands at Delhi airport departures'],
-['a9','Airport send-off, Delhi','Tansh Immigration team member wishing a client a safe journey at Delhi airport']];
-const FIG=g=>`<figure><button class="gb" data-s="${g[0]}" aria-label="Enlarge photo: ${g[1]}"><img src="${IMGS[g[0]]}" alt="${g[2]}" width="${DIM[g[0]][0]}" height="${DIM[g[0]][1]}" loading="lazy" decoding="async"></button><figcaption>${g[1]}</figcaption></figure>`;
-const JRN=`<h2>Real clients, real departures</h2><p>A few recent departures from Delhi airport. Results vary by profile and destination, and we never guarantee visas or jobs.</p><div class="gal">${[0,1,2,3].map(i=>FIG(GAL[i])).join('')}</div><div class="row">${B('gallery','See all client journeys','o')}</div>`;
+['a9','Airport send-off, Delhi','Tansh Immigration team member wishing a client a safe journey at Delhi airport'],
+['p1','Bangkok departure (TG 316): passport & boarding pass','Tansh Immigration client at the airport departure gate holding an Indian passport and Thai Airways boarding pass to Bangkok'],
+['p2','Malaysia departure: stamped boarding pass','Tansh Immigration client at the airport gate holding a passport and stamped boarding pass for Malaysia'],
+['p3','Mauritius placement: Mr. Pankaj','Placement proof and IndiGo Delhi to Mauritius boarding pass for Mr. Pankaj placed through Tansh Immigration'],
+['p4','Group departure: 4 clients ready to fly','Four Tansh Immigration clients together at the airport holding Indian passports and boarding passes'],
+['p5','Delhi Terminal 3 arrival with luggage','Departing client with family and luggage trolley outside Delhi International Airport Terminal 3'],
+['p6','Dubai flight done: DEL to DXB boarding pass','Female staff placement and SpiceJet Delhi to Dubai boarding pass and e-ticket proof by Tansh Immigration'],
+['p7','Macao SAR eVISA Work Permit (2-year approval)','Approved Macao SAR eVISA employment work permit for Housekeeping Attendant at Sunrise Hotel and Resort'],
+['p8','Airport send-off at Delhi Terminal 3, Gate 4','Tansh Immigration team member shaking hands with a departing client outside Delhi Terminal 3 Gate 4'],
+['p9','Airport send-off at Delhi Terminal 3, Gate 3A','Tansh Immigration representative wishing a departing client safe travels at Delhi Terminal 3 Gate 3A'],
+['p10','Airport send-off at Delhi Terminal 3, Gate 6A','Tansh Immigration team member greeting a departing client outside Delhi Terminal 3 Gate 6A'],
+['p11','Airport send-off at Delhi Terminal 3, Gate 3B','Tansh Immigration representative shaking hands with a client departing from Delhi Terminal 3 Gate 3B'],
+['p12','Official offer letter handover — Raj Nagar office','Tansh Immigration consultant with staff ID handing over an official job offer letter to a client in front of the approvals board'],
+['p13','Ticket & passport handover at Terminal 3, Gate 6','Tansh Immigration representative with ID badge and departing client holding passport and e-ticket at Delhi Terminal 3 Gate 6']];
+const FIG=g=>{const d=DIM[g[0]];const wh=d?` width="${d[0]}" height="${d[1]}"`:'';return `<figure><button class="gb" data-s="${g[0]}" aria-label="Enlarge photo: ${g[1]}"><img src="${IMGS[g[0]]}" alt="${g[2]}"${wh} loading="lazy" decoding="async"></button><figcaption>${g[1]}</figcaption></figure>`;};
+const CERT_FIG=g=>`<figure><button class="gb" data-s="${g[0]}" aria-label="Enlarge photo: ${g[1]}"><img src="${IMGS[g[0]]}" alt="${g[2]}" width="${DIM[g[0]][0]}" height="${DIM[g[0]][1]}" decoding="async"></button><figcaption>${g[1]}</figcaption></figure>`;
+const JRN=`<h2>Real clients, real departures &amp; verified placements</h2><p>Recent departures from Delhi airport, offer letter handovers, and boarding passes. Results vary by profile and destination, and we never guarantee visas or jobs.</p><div class="gal">${[20,21,14,9,10,12].map(i=>FIG(GAL[i])).join('')}</div><div class="row">${B('gallery','See all client journeys &amp; proof','o')}</div>`;
 const HC=`<div class="collage"><img class="p1" src="${IMGS.a4}" width="${DIM.a4[0]}" height="${DIM.a4[1]}" decoding="async" alt="Tansh Immigration clients with passports at Delhi airport before their flight"><img class="p2" src="${IMGS.a6}" width="${DIM.a6[0]}" height="${DIM.a6[1]}" decoding="async" alt="Client holding passport and boarding pass, ready to travel abroad"><img class="p3" src="${IMGS.a1}" width="${DIM.a1[0]}" height="${DIM.a1[1]}" decoding="async" alt="Client with passport and e-ticket at Delhi airport"><span class="badge">Real departures, Delhi airport</span></div>`;
 const MQ=`<div class="mq" aria-hidden="true"><div class="mt">${[...Object.keys(C),...Object.keys(C)].map(k=>`<span><img src="https://flagcdn.com/w20/${C[k].f}.png" width="20" height="15" alt="${C[k].n}" class="mf" loading="lazy">${C[k].n}</span>`).join('')}</div></div>`;
 const TC=(q,n,r)=>`<figure class="c" style="margin:0"><div class="av" aria-hidden="true">${n.split(' ').map(x=>x[0]).join('').slice(0,2)}</div><p>\u201c${q}\u201d</p><p><b>${n}</b><br><small>${r}</small></p></figure>`;
-const VTEST=`<div class="vtest-box"><div class="vtest-inner"><div class="vtest-media"><video controls playsinline preload="metadata"><source src="/videos/client-testimonial.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><div class="vtest-body"><span class="vtest-badge">&#9654; Video Testimonial</span><h3>Client Success &amp; Experience</h3><p>\u201cEverything was handled with complete clarity, right from documentation to approval. Watch genuine feedback on the visa process with Tansh Immigration.\u201d</p><div class="vtest-author"><div class="vtest-av">TI</div><div class="vtest-info"><strong>Verified Client Testimonial</strong><small>Work &amp; Travel Visa \u2022 Raj Nagar, Ghaziabad</small></div></div></div></div></div>`;
+const VTEST=`<div class="vtest-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch"><div class="vtest-card" style="min-width:0;display:flex;flex-direction:column"><div class="vtest-media"><video controls playsinline preload="metadata"><source src="/videos/client-testimonial.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><div class="vtest-body"><span class="vtest-badge">&#9654; Video Testimonial</span><h3>Client Success &amp; Experience</h3><p>\u201cEverything was handled with complete clarity, right from documentation to approval. Watch genuine feedback on the visa process with Tansh Immigration.\u201d</p><div class="vtest-author"><div class="vtest-av">TI</div><div class="vtest-info"><strong>Verified Client Testimonial</strong><small>Work &amp; Travel Visa \u2022 Raj Nagar, Ghaziabad</small></div></div></div></div><div class="vtest-card" style="min-width:0;display:flex;flex-direction:column"><div class="vtest-media"><video controls playsinline preload="metadata"><source src="${encodeURI('/videos/WhatsApp Video 2026-12-14 at 13.26.09.mp4')}" type="video/mp4">Your browser does not support the video tag.</video></div><div class="vtest-body"><span class="vtest-badge">&#9654; Proof of Work</span><h3>Airport Departure &amp; Client Story</h3><p>\u201cReal client feedback and departure proof shared directly from our candidates travelling abroad with Tansh Immigration.\u201d</p><div class="vtest-author"><div class="vtest-av">TI</div><div class="vtest-info"><strong>Verified Client Departure</strong><small>International Placement \u2022 Tansh Immigration</small></div></div></div></div></div>`;
 const _h=P[''];P['']=()=>{const r=_h();r.h=r.h.replace(/<div class="hero">([\s\S]*?)<\/div>\s*<div class="row">([\s\S]*?)<\/div>/,(m,a,b)=>`<div class="hero two"><div>${a}<div class="row">${b}</div></div>${HC}</div>${MQ}`).replace('<h2>Hear from our happy clients</h2>',JRN+'<h2>Hear from our happy clients</h2>'+VTEST);return r};
 const _rv=P.reviews;P.reviews=()=>{const r=_rv();r.h=r.h.replace(/<div class="g">[\s\S]*<\/figure><\/div>/,()=>VTEST+`<div class="g">${RV.map(x=>TC(...x)).join('')}</div>`);return r};
-const _rs=P.results;P.results=()=>{const r=_rs();r.h+=JRN;return r};
-P.gallery=()=>page('Client Journeys: Real Departures from Delhi Airport | Tansh Immigration Ghaziabad',`Photos of Tansh Immigration clients at Delhi airport on their way to Malaysia, Mauritius, Bangkok and more. Outcomes depend on each applicant's profile and the destination's rules, and we never guarantee visas or jobs.`,`<div class="gal">${GAL.map(FIG).join('')}</div><!-- TODO: keep written consent for every client photo -->${REL(['reviews','Client reviews'],['results','Our results'],['contact','Start your application'])}${CT}`,'Gallery');
+const _rs=P.results;P.results=()=>{const r=_rs();r.h+=`<h2>Client Video Proof &amp; Stories</h2>`+VTEST+JRN;return r};
+P.gallery=()=>page('Client Journeys: Real Departures & Proof of Work | Tansh Immigration Ghaziabad',`Photos and videos of Tansh Immigration clients with approved work permits, job offer letters, boarding passes, and Delhi airport send-offs. Outcomes depend on each applicant's profile and the destination's rules, and we never guarantee visas or jobs.`,`<h2>Video Proof &amp; Client Stories</h2>${VTEST}<h2>Work Permits, Offer Letters &amp; Placements</h2><div class="gal gal-doc">${[15,20,11,14].map(i=>FIG(GAL[i])).join('')}</div><h2>Delhi Airport Departures &amp; Send-Offs</h2><div class="gal">${[21,16,17,18,19,9,10,12,13,0,1,2,3,4,5,6,7,8].map(i=>FIG(GAL[i])).join('')}</div>${REL(['reviews','Client reviews'],['results','Our results'],['contact','Start your application'])}${CT}`,'Gallery');
 
 const LM={
 europe:'<path d="M200 28L214 170H186Z" fill="#0a2a66"/><rect x="190" y="92" width="20" height="5" fill="#3b82f6"/><rect x="60" y="120" width="40" height="50" fill="#3b82f6"/><rect x="300" y="110" width="44" height="60" fill="#3b82f6"/>',
@@ -187,8 +221,15 @@ const SC=k=>{if(!LM[k])return '';const l=`Illustration of ${C[k].n} landmarks re
 const IP={'work-visa':'<rect x="12" y="19" width="24" height="16" rx="2" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M19 19v-3h10v3" fill="none" stroke="#fff" stroke-width="2.5"/>','study-visa':'<path d="M24 14L8 22l16 8 16-8z" fill="#fff"/><path d="M14 27v6c3 3 17 3 20 0v-6" fill="none" stroke="#fff" stroke-width="2.5"/>','tourist-visa':'<path d="M10 26l28-12-6 20-8-6-5 6-1-8z" fill="#fff"/>'};
 IP['jobs-abroad']=IP['work-visa'];
 const ICN=k=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1d6bff"/>${IP[k]}</svg>`;
-const STRIP=(t,ix)=>`<h2>${t}</h2><div class="gal">${ix.map(i=>FIG(GAL[i])).join('')}</div>`;
-const XTRA={about:STRIP('Meeting our clients at Delhi airport',[6,7,8]),'work-visa':STRIP('Clients on their way abroad',[2,5]),'tourist-visa':STRIP('Clients ready to fly',[4,3]),'jobs-abroad':STRIP('Clients heading overseas',[0,2]),'why-us':JRN,reviews:STRIP('Client journeys',[0,1,3])};
+const STRIP=(t,ix,cls='gal')=>`<h2>${t}</h2><div class="${cls}">${ix.map(i=>FIG(GAL[i])).join('')}</div>`;
+const XTRA={
+  about:STRIP('Inside our office &amp; Delhi airport send-offs',[20,21,16,17,18,19]),
+  'work-visa':STRIP('Verified work permits, offer letters &amp; placements',[15,20,11,14],'gal gal-doc'),
+  'tourist-visa':STRIP('Recent airport departures &amp; boarding passes',[9,10,12,13]),
+  'jobs-abroad':STRIP('Recent job placements &amp; offer letters',[20,15,14,11],'gal gal-doc')+STRIP('Airport send-offs after placement',[21,16,17]),
+  'why-us':JRN+VTEST,
+  reviews:STRIP('Client departures &amp; send-offs',[21,9,10,12,16,17])
+};
 const dec=(h,k)=>h.replace(/<a class="c" href="(?:#\/|\/)country\/([a-z-]+)">/g,(m,s)=>m+SC(s)).replace(/<a class="c" href="(?:#\/|\/)blog\/([a-z-]+)-(work|study)">/g,(m,s)=>m+SC(s)).replace(/<a class="c" href="(?:#\/|\/)(work-visa|study-visa|tourist-visa|jobs-abroad)">/g,(m,s)=>m+ICN(s))+(XTRA[k]||'');
 Object.keys(P).forEach(k=>{const o=P[k];P[k]=()=>{const r=o();r.h=dec(r.h,k);return r}});
 const BAN=s=>`<figure class="ban">${SC(s)}<figcaption>Illustration: ${C[s].n} work, study and tourist visa support from Tansh Immigration, Ghaziabad</figcaption></figure><h2>Overview</h2>`;
@@ -248,6 +289,8 @@ export function enhance(app) {
     }
   });
 
+  const rafIds = new Set();
+
   const so = ok ? new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -259,19 +302,25 @@ export function enhance(app) {
       const step = t => {
         const progress = Math.min(1, (t - t0) / 1400);
         el.textContent = Math.round(targetVal * (1 - Math.pow(1 - progress, 3))) + suffix;
-        if (progress < 1) requestAnimationFrame(step);
+        if (progress < 1) {
+          const id = requestAnimationFrame(step);
+          rafIds.add(id);
+        }
       };
-      requestAnimationFrame(step);
+      const id = requestAnimationFrame(step);
+      rafIds.add(id);
     });
   }) : null;
 
   if (so) {
     app.querySelectorAll('.stat').forEach(el => {
-      const match = el.textContent.trim().match(/^(\d+)(\+?)$/);
-      if (!match) return;
-      el.dataset.to = match[1];
-      el.dataset.sf = match[2];
-      el.textContent = '0' + match[2];
+      if (!el.dataset.to) {
+        const match = el.textContent.trim().match(/^(\d+)(\+?)$/);
+        if (!match) return;
+        el.dataset.to = match[1];
+        el.dataset.sf = match[2];
+      }
+      el.textContent = '0' + (el.dataset.sf || '');
       so.observe(el);
     });
   }
@@ -283,4 +332,11 @@ export function enhance(app) {
     const t = el.textContent.trim();
     el.innerHTML = `<span>📷 <b>Photo slot</b>${t}<br><small>Upload JPG or WebP under 150 KB with alt text</small></span>`;
   });
+
+  return () => {
+    if (io) io.disconnect();
+    if (so) so.disconnect();
+    rafIds.forEach(id => cancelAnimationFrame(id));
+    rafIds.clear();
+  };
 }

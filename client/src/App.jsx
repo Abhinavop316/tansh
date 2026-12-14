@@ -70,7 +70,7 @@ export default function App() {
 
     // Run exact enhance animations from original HTML
     if (appRef.current) {
-      enhance(appRef.current);
+      return enhance(appRef.current);
     }
   }, [currentPath, pageData.h]);
 
@@ -139,7 +139,7 @@ export default function App() {
         const imgEl = btn.querySelector('img');
         setLightbox({
           isOpen: true,
-          src: IMGS[imgKey] || imgEl?.src || '',
+          src: imgEl?.currentSrc || imgEl?.src || IMGS[imgKey] || '',
           alt: imgEl?.alt || 'Enlarged photo'
         });
       }
@@ -237,11 +237,13 @@ export default function App() {
         aria-label="Photo viewer"
         onClick={() => setLightbox(prev => ({ ...prev, isOpen: false }))}
       >
-        <img 
-          src={lightbox.src} 
-          alt={lightbox.alt} 
-          onClick={(e) => e.stopPropagation()} 
-        />
+        {lightbox.isOpen && lightbox.src && (
+          <img 
+            src={lightbox.src} 
+            alt={lightbox.alt} 
+            onClick={(e) => e.stopPropagation()} 
+          />
+        )}
       </div>
     </>
   );
